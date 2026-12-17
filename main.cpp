@@ -48,6 +48,34 @@ void displayBooks(const std::vector<Book>& books) {
     }
 }
 
+bool issueBook(std::vector<Book>& books, int id) {
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (!book.available) {
+                std::cout << "Book with ID " << id << " is already issued.\n";
+                return false;
+            }
+            book.available = false;
+            std::cout << "Book with ID " << id << " issued successfully.\n";
+            return true;
+        }
+    }
+    std::cout << "Book with ID " << id << " not found.\n";
+    return false;
+}
+
+bool returnBook(std::vector<Book>& books, int id) {
+    for (Book& book : books) {
+        if (book.id == id) {
+            book.available = true;
+            std::cout << "Book with ID " << id << " returned successfully.\n";
+            return true;
+        }
+    }
+    std::cout << "Book with ID " << id << " not found.\n";
+    return false;
+}
+
 int main() {
     std::vector<Book> books;
     int choice = -1;
