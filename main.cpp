@@ -84,6 +84,8 @@ int main() {
         std::cout << "\n===== Library Manager =====\n";
         std::cout << "1. Add book\n";
         std::cout << "2. Display all books\n";
+        std::cout << "4. Issue book\n";
+        std::cout << "5. Return book\n";
         std::cout << "0. Exit\n";
         std::cout << "Enter your choice: ";
 
@@ -99,6 +101,20 @@ int main() {
             case 2:
                 displayBooks(books);
                 break;
+            case 4: {
+                int id;
+                std::cout << "Enter book ID to issue: ";
+                std::cin >> id;
+                issueBook(books, id);
+                break;
+            }
+            case 5: {
+                int id;
+                std::cout << "Enter book ID to return: ";
+                std::cin >> id;
+                returnBook(books, id);
+                break;
+            }
             case 0:
                 std::cout << "Goodbye!\n";
                 return 0;
