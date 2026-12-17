@@ -65,6 +65,7 @@ int main() {
         std::cout << "\n===== Library Manager =====\n";
         std::cout << "1. Add book\n";
         std::cout << "2. Display all books\n";
+        std::cout << "3. Search book by ID\n";
         std::cout << "0. Exit\n";
         std::cout << "Enter your choice: ";
 
@@ -80,6 +81,21 @@ int main() {
             case 2:
                 displayBooks(books);
                 break;
+            case 3: {
+                int id;
+                std::cout << "Enter book ID to search: ";
+                std::cin >> id;
+                int index = searchBookById(books, id);
+                if (index == -1) {
+                    std::cout << "Book with ID " << id << " not found.\n";
+                } else {
+                    const Book& book = books[static_cast<std::size_t>(index)];
+                    std::cout << "Book found: ID " << book.id << " | " << book.title << " | "
+                              << book.author << " | "
+                              << (book.available ? "Available" : "Issued") << "\n";
+                }
+                break;
+            }
             case 0:
                 std::cout << "Goodbye!\n";
                 return 0;
