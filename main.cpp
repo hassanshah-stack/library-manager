@@ -57,6 +57,34 @@ int searchBookById(const std::vector<Book>& books, int id) {
     return -1;
 }
 
+bool issueBook(std::vector<Book>& books, int id) {
+    for (Book& book : books) {
+        if (book.id == id) {
+            if (!book.available) {
+                std::cout << "Book with ID " << id << " is already issued.\n";
+                return false;
+            }
+            book.available = false;
+            std::cout << "Book with ID " << id << " issued successfully.\n";
+            return true;
+        }
+    }
+    std::cout << "Book with ID " << id << " not found.\n";
+    return false;
+}
+
+bool returnBook(std::vector<Book>& books, int id) {
+    for (Book& book : books) {
+        if (book.id == id) {
+            book.available = true;
+            std::cout << "Book with ID " << id << " returned successfully.\n";
+            return true;
+        }
+    }
+    std::cout << "Book with ID " << id << " not found.\n";
+    return false;
+}
+
 int main() {
     std::vector<Book> books;
     int choice = -1;
@@ -66,6 +94,8 @@ int main() {
         std::cout << "1. Add book\n";
         std::cout << "2. Display all books\n";
         std::cout << "3. Search book by ID\n";
+        std::cout << "4. Issue book\n";
+        std::cout << "5. Return book\n";
         std::cout << "0. Exit\n";
         std::cout << "Enter your choice: ";
 
@@ -94,6 +124,20 @@ int main() {
                               << book.author << " | "
                               << (book.available ? "Available" : "Issued") << "\n";
                 }
+                break;
+            }
+            case 4: {
+                int id;
+                std::cout << "Enter book ID to issue: ";
+                std::cin >> id;
+                issueBook(books, id);
+                break;
+            }
+            case 5: {
+                int id;
+                std::cout << "Enter book ID to return: ";
+                std::cin >> id;
+                returnBook(books, id);
                 break;
             }
             case 0:
