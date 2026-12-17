@@ -1,0 +1,82 @@
+#include <iostream>
+#include <limits>
+#include <string>
+#include <vector>
+
+struct Book {
+    int id;
+    std::string title;
+    std::string author;
+    bool available;
+};
+
+void addBook(std::vector<Book>& books) {
+    int id;
+    std::cout << "Enter book ID: ";
+    std::cin >> id;
+
+    for (const Book& book : books) {
+        if (book.id == id) {
+            std::cout << "A book with ID " << id << " already exists.\n";
+            return;
+        }
+    }
+
+    std::string title;
+    std::string author;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cout << "Enter title: ";
+    std::getline(std::cin, title);
+    std::cout << "Enter author: ";
+    std::getline(std::cin, author);
+
+    books.push_back({id, title, author, true});
+    std::cout << "Book added successfully.\n";
+}
+
+void displayBooks(const std::vector<Book>& books) {
+    if (books.empty()) {
+        std::cout << "No books in the library.\n";
+        return;
+    }
+
+    std::cout << "ID | Title | Author | Status\n";
+    std::cout << "----------------------------------------\n";
+    for (const Book& book : books) {
+        std::cout << book.id << " | " << book.title << " | " << book.author << " | "
+                  << (book.available ? "Available" : "Issued") << "\n";
+    }
+}
+
+int main() {
+    std::vector<Book> books;
+    int choice = -1;
+
+    while (true) {
+        std::cout << "\n===== Library Manager =====\n";
+        std::cout << "1. Add book\n";
+        std::cout << "2. Display all books\n";
+        std::cout << "0. Exit\n";
+        std::cout << "Enter your choice: ";
+
+        if (!(std::cin >> choice)) {
+            std::cout << "\nInvalid input. Exiting.\n";
+            return 1;
+        }
+
+        switch (choice) {
+            case 1:
+                addBook(books);
+                break;
+            case 2:
+                displayBooks(books);
+                break;
+            case 0:
+                std::cout << "Goodbye!\n";
+                return 0;
+            default:
+                std::cout << "Invalid choice. Please try again.\n";
+                break;
+        }
+    }
+}
