@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-17
+
+### Added
+
+- Search a book by ID (`searchBookById`) through menu option 3
+- Search shows the book's title, author and availability, or a not-found message
+
 ## [1.0.0] - 2026-12-17
 
 ### Added
