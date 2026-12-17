@@ -76,6 +76,11 @@ bool issueBook(std::vector<Book>& books, int id) {
 bool returnBook(std::vector<Book>& books, int id) {
     for (Book& book : books) {
         if (book.id == id) {
+            if (book.available) {
+                std::cout << "Book with ID " << id
+                          << " is already available; nothing to return.\n";
+                return false;
+            }
             book.available = true;
             std::cout << "Book with ID " << id << " returned successfully.\n";
             return true;
