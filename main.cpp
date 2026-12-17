@@ -48,6 +48,15 @@ void displayBooks(const std::vector<Book>& books) {
     }
 }
 
+int searchBookById(const std::vector<Book>& books, int id) {
+    for (std::size_t i = 0; i < books.size(); ++i) {
+        if (books[i].id == id) {
+            return static_cast<int>(i);
+        }
+    }
+    return -1;
+}
+
 int main() {
     std::vector<Book> books;
     int choice = -1;
